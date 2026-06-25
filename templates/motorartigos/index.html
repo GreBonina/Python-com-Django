@@ -2,34 +2,48 @@
 {% load static %}
 
 {% block content %}
+<main class="container py-4">
 
-    <h1>O melhor site de Django, IA e Data Science do Brasil</h1>
-    <a href="{%url 'artigo' %}"></a>
+  <!-- Hero -->
+  <div class="hero-section">
+    <h1>Artigos que impactam o<br>mercado de <em>tecnologia</em>.</h1>
+    <p>Conteúdo criado por especialistas. Filtre pelo eixo ou pesquise por tema de interesse.</p>
+  </div>
 
-    <img src="{% static 'img/logo-blackbox.png' %}" alt="logo toda preta com um cubo vazado atrás do nome BlackBox">
-    <img src="{% static 'img/logo-chatgpt.png' %}" alt="logo com formato de uma flor branca dentro de uma quadrado preto e na frente está escrito em preto Chat GPT">
-    <img src="{% static 'img/logo-claude.png' %}" alt="logo no formato de uma flor na cor laranja">
-    <img src="{% static 'img/logo-gemini.png' %}" alt="logo no formato de uma estrela brilhante de quatro pontas com degrade de algumas cores como vermelho, amarelo, azul, verde">
-    <img src="{% static 'img/logo-mysql.png' %}" alt="logo no formato de um baleia azul escrito embaixo My em azul e SQL em amarelo ">
-    <img src="{% static 'img/logo-perplexity.png' %}" alt="logo no  ">
-    </a>
+  <!-- Pesquisa -->
+  <div class="search-wrapper mt-4">
+    <i class="bi bi-search search-icon"></i>
+    <input type="text" class="search-input" placeholder="Pesquisar artigos, autores ou tecnologias...">
+  </div>
 
-            <h1>Autores Cadastrados</h1>
+  <!-- Filtros de Eixo -->
+  <div class="filter-pills">
+    <button class="filter-btn active">Todos</button>
+    {% for eixo in eixos %}
+      <button class="filter-btn">{{ eixo.nome }}</button>
+    {% endfor %}
+  </div>
 
-            <ul>
+  <!-- Lista de Artigos -->
+  <p class="section-label">Artigos recentes</p>
+  <div class="row g-3">
+    {% for artigo in artigos %}
+    <div class="col-12 col-md-6 col-lg-4">
+      <a class="article-card" href="{% url 'artigo' artigo.id %}">
+        <div class="card-tag">{{ artigo.id_fk_eixo.nome }}</div>
+        <div class="card-title">{{ artigo.texto|striptags|truncatechars:80 }}</div>
+        <div class="card-meta">
+          <div class="card-avatar">{{ artigo.id_fk_autor.nome|slice:":2"|upper }}</div>
+          <span>{{ artigo.id_fk_autor.nome }} · {{ artigo.data_publicacao|date:"d/m/Y" }}</span>
+        </div>
+      </a>
+    </div>
+    {% empty %}
+      <div class="col-12">
+        <p class="text-center" style="color: var(--text-muted); padding: 3rem 0;">Nenhum artigo encontrado.</p>
+      </div>
+    {% endfor %}
+  </div>
 
-                    {% for autor in autores %}
-                        <li>
-                            <strong>ID do Autor:</strong> {{ chave }} <br>
-                            <strong>Nome:</strong> {{ autor.nome }} <br>
-                            <strong>Biografia:</strong> {{ autor.biografia }} <br>
-                            <strong>E-mail:</strong> {{ autor.email }}
-                         </li>
-                         <hr>
-                    {% empty %}
-                        <p>Nenhum autor encontrado.</p>
-                    {% endfor %}
-
-            </ul>
+</main>
 {% endblock %}
- 

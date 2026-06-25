@@ -1,27 +1,14 @@
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
+from motorartigos.models import Autor, Artigo, EixoTecnologia
 
-#from django.http import HttpResponse
-
-from motorartigos.models import Autor
 def index(request):
-    #return HttpResponse('<h1>Oi</h1>')
-    #estrutura de dados em Python [listas], (tupla), {dicionario}
-    '''autores = {
-    1:{"nome":"Greiciele Bonina",
-    "biografia":"Influencer",
-    "email":"gregrebonia@hotmail.com",
-    },
-    2:{"nome":"Hylmer Vicente",
-    "biografia":"Hacker",
-    "email":"vicente@hotmail.com",
-    }}'''
+    artigos = Artigo.objects.all()
+    eixos = EixoTecnologia.objects.all()
+    return render(request, 'motorartigos/index.html', {
+        "artigos": artigos,
+        "eixos": eixos,
+    })
 
-    autores = Autor.objects.all()
-    return render(request,'motorartigos/index.html',{"autores":autores})
-
-
-
-def artigo(request):
-    return render(request,'motorartigos/artigo.html')
-
-
+def artigo(request, id):
+    artigo = get_object_or_404(Artigo, id=id)
+    return render(request, 'motorartigos/artigo.html', {"artigo": artigo})
