@@ -6,23 +6,30 @@
 
   <!-- Hero -->
   <div class="hero-section">
-    <h1>Artigos que impactam o<br>mercado de <em>tecnologia</em>.</h1>
-    <p>Conteúdo criado por especialistas. Filtre pelo eixo ou pesquise por tema de interesse.</p>
+    <h1>As últimas notícias do<br>mundo de <em>tecnologia</em>.</h1>
+    <p>Fique por dentro das novidades em Django, IA, Data Science e muito mais.</p>
   </div>
 
   <!-- Pesquisa -->
-  <div class="search-wrapper mt-4">
-    <i class="bi bi-search search-icon"></i>
-    <input type="text" class="search-input" placeholder="Pesquisar artigos, autores ou tecnologias...">
-  </div>
+  <form method="GET" action="">
+    <div class="search-wrapper mt-4">
+      <i class="bi bi-search search-icon"></i>
+      <input type="text" name="pesquisa" class="search-input" 
+             placeholder="Pesquisar artigos, autores ou tecnologias..."
+             value="{{ pesquisa }}">
+    </div>
 
-  <!-- Filtros de Eixo -->
-  <div class="filter-pills">
-    <button class="filter-btn active">Todos</button>
-    {% for eixo in eixos %}
-      <button class="filter-btn">{{ eixo.nome }}</button>
-    {% endfor %}
-  </div>
+    <!-- Filtros de Eixo -->
+    <div class="filter-pills">
+      <a href="/" class="filter-btn {% if not eixo_selecionado %}active{% endif %}">Todos</a>
+      {% for eixo in eixos %}
+        <a href="?eixo={{ eixo.id }}{% if pesquisa %}&pesquisa={{ pesquisa }}{% endif %}" 
+           class="filter-btn {% if eixo_selecionado == eixo.id|stringformat:'s' %}active{% endif %}">
+          {{ eixo.nome }}
+        </a>
+      {% endfor %}
+    </div>
+  </form>
 
   <!-- Lista de Artigos -->
   <p class="section-label">Artigos recentes</p>

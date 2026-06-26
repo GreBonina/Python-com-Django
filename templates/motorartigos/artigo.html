@@ -1,9 +1,49 @@
 {% extends 'motorartigos/base.html' %}
 {% load static %}
 
-
 {% block content %}
+<main class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
 
-    <h1> Cheguei aquii!!!</h1>
-    
+      <!-- Botão voltar -->
+      <a href="/" style="color: var(--primary); text-decoration: none; font-size: 0.85rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 2rem;">
+        ← Voltar ao início
+      </a>
+
+      <!-- Eixo -->
+      <div style="margin-bottom: 0.75rem;">
+        <span style="font-size: 0.75rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 1px;">
+          {{ artigo.id_fk_eixo.nome }}
+        </span>
+      </div>
+
+      <!-- Conteúdo do artigo -->
+      <article style="font-size: 1.05rem; line-height: 1.8; color: #e2e8f0;">
+        {{ artigo.texto|safe }}
+      </article>
+
+      <!-- Data -->
+      <p style="font-size: 0.8rem; color: var(--text-faint); margin-top: 1.5rem;">
+        Publicado em {{ artigo.data_publicacao|date:"d/m/Y" }}
+      </p>
+
+      <!-- Card do Autor -->
+      <div style="background: var(--bg-dark); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; margin-top: 3rem; display: flex; gap: 1.25rem; align-items: center;">
+        <div style="width: 56px; height: 56px; border-radius: 50%; background: var(--border-color); color: var(--primary); font-size: 1.2rem; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+          {{ artigo.id_fk_autor.nome|slice:":2"|upper }}
+        </div>
+        <div>
+          <p style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-faint); margin-bottom: 4px;">Escrito por</p>
+          <h5 style="font-weight: 700; color: var(--text-main); margin-bottom: 6px;">{{ artigo.id_fk_autor.nome }}</h5>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px;">{{ artigo.id_fk_autor.biografia }}</p>
+          <a href="mailto:{{ artigo.id_fk_autor.email }}" style="font-size: 0.8rem; color: var(--primary); text-decoration: none; font-weight: 600;">
+            ✉ {{ artigo.id_fk_autor.email }}
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
 {% endblock %}
