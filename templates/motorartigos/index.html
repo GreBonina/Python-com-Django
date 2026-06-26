@@ -31,7 +31,7 @@
     <div class="col-12 col-md-6 col-lg-4">
       <a class="article-card" href="{% url 'artigo' artigo.id %}">
         <div class="card-tag">{{ artigo.id_fk_eixo.nome }}</div>
-        <div class="card-title">{{ artigo.texto|striptags|truncatechars:80 }}</div>
+        <div class="card-title">{{ artigo.texto|striptags|truncatechars:80|safe }}</div>
         <div class="card-meta">
           <div class="card-avatar">{{ artigo.id_fk_autor.nome|slice:":2"|upper }}</div>
           <span>{{ artigo.id_fk_autor.nome }} · {{ artigo.data_publicacao|date:"d/m/Y" }}</span>
