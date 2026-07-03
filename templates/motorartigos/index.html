@@ -14,29 +14,67 @@
   <form method="GET" action="">
     <div class="search-wrapper mt-4">
       <i class="bi bi-search search-icon"></i>
-      <input type="text" name="pesquisa" class="search-input" 
+      <input type="text" name="pesquisa" class="search-input"
              placeholder="Pesquisar artigos, autores ou tecnologias..."
-             value="{{ pesquisa }}">
+             value="{{ pesquisa|default_if_none:'' }}">
     </div>
 
-    <!-- Filtros de Eixo -->
-    <div class="filter-pills">
-      <a href="/" class="filter-btn {% if not eixo_selecionado %}active{% endif %}">Todos</a>
-      {% for eixo in eixos %}
-        <a href="?eixo={{ eixo.id }}{% if pesquisa %}&pesquisa={{ pesquisa }}{% endif %}" 
-           class="filter-btn {% if eixo_selecionado == eixo.id|stringformat:'s' %}active{% endif %}">
-          {{ eixo.nome }}
-        </a>
-      {% endfor %}
+    <div class="filter-scroll-wrapper">
+      <button type="button" class="filter-arrow filter-arrow-left" onclick="scrollFiltros(-150)">‹</button>
+
+      <div class="filter-pills" id="filtroPills">
+        <a href="/" class="filter-btn {% if not eixo_selecionado %}active{% endif %}">Todos</a>
+        {% for eixo in eixos %}
+          <a href="?eixo={{ eixo.id }}{% if pesquisa %}&pesquisa={{ pesquisa }}{% endif %}"
+             class="filter-btn {% if eixo_selecionado == eixo.id|stringformat:'s' %}active{% endif %}">
+            {{ eixo.nome }}
+          </a>
+        {% endfor %}
+      </div>
+
+      <button type="button" class="filter-arrow filter-arrow-right" onclick="scrollFiltros(150)">›</button>
     </div>
+
+    <script>
+      function scrollFiltros(distancia) {
+        document.getElementById('filtroPills').scrollBy({ left: distancia, behavior: 'smooth' });
+      }
+    </script>
   </form>
 
-  <!-- Lista de Artigos -->
-  <p class="section-label">Artigos recentes</p>
+  <!-- Card de destaque (artigo mais recente) -->
+  {% if destaque %}
+  <a class="featured-card" href="{% url 'artigo' destaque.id %}">
+    {% if destaque.foto %}
+      <img src="{{ destaque.foto.url }}" class="featured-img" alt="{{ destaque.texto|striptags|truncatechars:60 }}">
+    {% else %}
+      <div class="featured-img thumb-gradient"></div>
+    {% endif %}
+    <div class="featured-overlay">
+      <span class="card-tag">{{ destaque.id_fk_eixo.nome }}</span>
+      <h2 class="featured-title">{{ destaque.texto|striptags|truncatechars:80|safe }}</h2>
+      <div class="card-meta">
+        <div class="card-avatar">{{ destaque.id_fk_autor.nome|slice:":2"|upper }}</div>
+        <span>{{ destaque.id_fk_autor.nome }} · {{ destaque.data_publicacao|date:"d/m/Y" }}</span>
+      </div>
+    </div>
+  </a>
+  {% endif %}
+
+  <!-- Lista de artigos (mais recente primeiro) -->
+  <p class="section-label mt-4">Artigos recentes</p>
   <div class="row g-3">
     {% for artigo in artigos %}
-    <div class="col-12 col-md-6 col-lg-4">
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
       <a class="article-card" href="{% url 'artigo' artigo.id %}">
+        {% if artigo.foto %}
+          <img src="{{ artigo.foto.url }}" class="card-img-top" alt="{{ artigo.texto|striptags|truncatechars:60 }}">
+        {% else %}
+          <div class="card-img-top thumb-gradient"></div>
+        {% endif %}
+        <span class="badge position-absolute top-0 end-0 m-3 bg-primary">
+          {{ artigo.get_nivel_display }}
+        </span>
         <div class="card-tag">{{ artigo.id_fk_eixo.nome }}</div>
         <div class="card-title">{{ artigo.texto|striptags|truncatechars:80|safe }}</div>
         <div class="card-meta">
