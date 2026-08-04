@@ -6,7 +6,7 @@ Este projeto foi desenvolvido durante o curso de Python com Django (80 horas) re
 O objetivo foi aplicar os conhecimentos apresentados durante o curso por meio da criação de uma aplicação web utilizando o framework Django, explorando a estrutura de um projeto, organização das aplicações, templates, arquivos de mídia e integração com banco de dados.
 O projeto foi desenvolvido de forma prática acompanhando a construção de uma aplicação utilizando os principais conceitos do framework Django.
 
-#Estrutura do projeto
+# Estrutura do projeto
 - Aplicação chatbot
 - Gerenciamento de artigos
 - Templates para criação das páginas web
@@ -14,7 +14,7 @@ O projeto foi desenvolvido de forma prática acompanhando a construção de uma 
 - Configurações do projeto Django
 - Banco de dados SQLite
 
-#Tecnologias utilizadas
+# Tecnologias utilizadas
 - Python
 - Django
 - SQLite
@@ -22,7 +22,7 @@ O projeto foi desenvolvido de forma prática acompanhando a construção de uma 
 - CSS
 - JavaScript
   
-#Funcionalidades
+# Funcionalidades
 - Criação de páginas utilizando templates Django.
 - Gerenciamento e exibição de artigos.
 - Busca de conteúdos.
